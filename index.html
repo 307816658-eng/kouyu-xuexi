@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语口语学习助手</title>
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #4f46e5 0%, #7c3aed 100%);
+  padding: 24px 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+  text-align: center;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 16px;
+}
+
+.sidebar-logo h1 {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-logo p {
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.75);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.nav-item.active { background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; }
+.nav-item .icon { font-size: 18px; width: 24px; text-align: center; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px;
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.sidebar-footer p {
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+}
+
+/* ===== MAIN ===== */
+.main {
+  margin-left: 240px;
+  padding: 32px;
+  min-height: 100vh;
+}
+
+.page { display: none; animation: fadeIn 0.3s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HEADER ===== */
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+
+.stat-icon.purple { background: #ede9fe; }
+.stat-icon.green { background: #dcfce7; }
+.stat-icon.orange { background: #fef3c7; }
+.stat-icon.blue { background: #dbeafe; }
+
+.stat-info h3 { font-size: 24px; font-weight: 700; color: var(--text); }
+.stat-info p { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+.btn-success:hover { background: #16a34a; }
+
+.btn-warning {
+  background: var(--warning);
+  color: #fff;
+}
+.btn-warning:hover { background: #d97706; }
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover { background: #dc2626; }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+.btn-lg { padding: 14px 28px; font-size: 16px; border-radius: 14px; }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ===== FLASHCARD ===== */
+.flashcard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.flashcard {
+  width: 100%;
+  max-width: 480px;
+  min-height: 280px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.flashcard-front {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.flashcard-front .word {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.flashcard-front .phonetic {
+  font-size: 18px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.flashcard-front .hint {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 16px;
+}
+
+.flashcard-back {
+  background: #fff;
+  transform: rotateY(180deg);
+}
+
+.flashcard-back .meaning {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.flashcard-back .example {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding: 0 16px;
+}
+
+.flashcard-back .example em {
+  color: var(--primary);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.flashcard-controls {
+  display: flex;
+  gap: 16px;
+}
+
+.flashcard-progress {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ===== TYPING GAME ===== */
+.typing-area {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.typing-word-display {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--radius);
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.typing-word-display .word {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.typing-word-display .meaning-hint {
+  font-size: 16px;
+  color: rgba(255,255,255,0.8);
+}
+
+.typing-input-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.typing-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 24px;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  letter-spacing: 2px;
+  font-weight: 600;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.typing-input:focus { border-color: var(--primary); }
+.typing-input.correct { border-color: var(--success); background: #f0fdf4; }
+.typing-input.wrong { border-color: var(--danger); background: #fef2f2; }
+
+.typing-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.typing-stat {
+  text-align: center;
+}
+
+.typing-stat .value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.typing-stat .label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ===== SPEAKING ===== */
+.speaking-area {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.speak-sentence {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border);
+}
+
+.speak-sentence .sentence {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.speak-sentence .translation {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.mic-btn {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 32px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+}
+
+.mic-btn:hover { transform: scale(1.05); }
+.mic-btn.listening {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  animation: pulse 1s infinite;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.speak-result {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.speak-result.success { background: #dcfce7; color: #16a34a; }
+.speak-result.error { background: #fef2f2; color: #dc2626; }
+
+.score-display {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 16px 0;
+}
+
+/* ===== SENTENCE BUILDER ===== */
+.sentence-builder {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.sb-prompt {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #fff;
+}
+
+.sb-prompt .chinese {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.sb-prompt .hint {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-height: 60px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--border);
+}
+
+.word-chip {
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.word-chip:hover { border-color: var(--primary); color: var(--primary); }
+.word-chip.used { opacity: 0.35; cursor: default; pointer-events: none; }
+
+.answer-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-height: 60px;
+  padding: 16px;
+  background: #f0f4ff;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--primary-light);
+}
+
+.answer-area .word-chip {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.answer-area .word-chip:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+/* ===== READING ===== */
+.reading-area {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.reading-text {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.reading-text .en {
+  font-size: 18px;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+.reading-text .cn {
+  font-size: 15px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: none;
+}
+
+.reading-text.show-cn .cn { display: block; }
+
+.reading-text .word-highlight {
+  background: #fef3c7;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+}
+
+.reading-text .word-highlight:hover {
+  background: #fde68a;
+}
+
+.vocab-popup {
+  display: none;
+  position: fixed;
+  background: #1e293b;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 200;
+  max-width: 280px;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.vocab-popup.show { display: block; }
+
+/* ===== DAILY PLAN ===== */
+.daily-plan {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.plan-task {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plan-task:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); }
+
+.plan-task.done { opacity: 0.5; }
+.plan-task.done .task-text { text-decoration: line-through; }
+
+.task-check {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.plan-task.done .task-check {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.task-info { flex: 1; }
+.task-name { font-weight: 600; font-size: 15px; }
+.task-desc { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.task-duration { font-size: 12px; color: var(--text-secondary); background: var(--bg); padding: 4px 10px; border-radius: 20px; }
+
+.progress-bar-container {
+  background: var(--bg);
+  border-radius: 20px;
+  height: 12px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* ===== SETTINGS ===== */
+.settings-group {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-group h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.setting-row:last-child { border-bottom: none; }
+.setting-row label { font-size: 14px; color: var(--text-secondary); }
+
+.setting-row select, .setting-row input[type="number"] {
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+.setting-row select:focus, .setting-row input[type="number"]:focus {
+  border-color: var(--primary);
+}
+
+.toggle {
+  position: relative;
+  width: 48px; height: 26px;
+  background: #cbd5e1;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle.on { background: var(--primary); }
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: transform 0.2s;
+}
+
+.toggle.on::after { transform: translateX(22px); }
+
+/* ===== MOBILE ===== */
+.mobile-header {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  z-index: 99;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.mobile-header h1 {
+  color: #fff;
+  font-size: 18px;
+  flex: 1;
+  text-align: center;
+  margin-right: 40px;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  position: absolute;
+  right: 16px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 90;
+}
+
+.overlay.show { display: block; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal h3 { font-size: 20px; margin-bottom: 16px; }
+.modal p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+.modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+/* ===== LEVEL SELECTOR ===== */
+.level-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.level-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.level-btn.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 16px; padding-top: 72px; }
+  .mobile-header { display: flex; }
+  .card-grid { grid-template-columns: 1fr; }
+  .flashcard-front .word { font-size: 32px; }
+  .typing-word-display .word { font-size: 36px; }
+  .speak-sentence .sentence { font-size: 22px; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ===== TOOLTIP ===== */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.tooltip:hover::after { opacity: 1; }
+
+/* ===== ANIMATION ===== */
+.bounce { animation: bounce 0.5s ease; }
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.slide-in { animation: slideIn 0.4s ease; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== WEEKLY CHART ===== */
+.weekly-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 120px;
+  padding: 16px 0;
+}
+
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  border-radius: 6px 6px 0 0;
+  min-height: 4px;
+  transition: height 0.5s ease;
+  position: relative;
+}
+
+.chart-bar .day-label {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.chart-bar .bar-value {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* ===== CONFETTI ===== */
+.confetti-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px; height: 10px;
+  top: -10px;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Header -->
+<div class="mobile-header">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <h1>📚 英语学习助手</h1>
+</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h1>📚 英语学习助手</h1>
+    <p>每天进步一点点</p>
+  </div>
+
+  <div class="nav-item active" data-page="home" onclick="showPage('home')">
+    <span class="icon">🏠</span> 首页概览
+  </div>
+  <div class="nav-item" data-page="flashcards" onclick="showPage('flashcards')">
+    <span class="icon">🃏</span> 词汇闪卡
+  </div>
+  <div class="nav-item" data-page="typing" onclick="showPage('typing')">
+    <span class="icon">⌨️</span> 打字练词
+  </div>
+  <div class="nav-item" data-page="speaking" onclick="showPage('speaking')">
+    <span class="icon">🎙️</span> 口语跟读
+  </div>
+  <div class="nav-item" data-page="sentence" onclick="showPage('sentence')">
+    <span class="icon">✏️</span> 造句练习
+  </div>
+  <div class="nav-item" data-page="reading" onclick="showPage('reading')">
+    <span class="icon">📖</span> 阅读提高
+  </div>
+  <div class="nav-item" data-page="daily" onclick="showPage('daily')">
+    <span class="icon">📋</span> 今日计划
+  </div>
+  <div class="nav-item" data-page="settings" onclick="showPage('settings')">
+    <span class="icon">⚙️</span> 设置
+  </div>
+
+  <div class="sidebar-footer">
+    <p>坚持就是胜利 💪</p>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <div class="page-header">
+      <h2>欢迎回来！👋</h2>
+      <p>今天也要加油哦～ 选择合适的模块开始学习吧</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="stat-card" onclick="showPage('flashcards')" style="cursor:pointer">
+        <div class="stat-icon purple">🃏</div>
+        <div class="stat-info">
+          <h3 id="stat-words">0</h3>
+          <p>已学单词</p>
+        </div>
+      </div>
+      <div class="stat-card" onclick="showPage('typing')" style="cursor:pointer">
+        <div class="stat-icon green">⌨️</div>
+        <div class="stat-info">
+          <h3 id="stat-typing">0</h3>
+          <p>打字练习</p>
+        </div>
+      </div>
+      <div class="stat-card" onclick="showPage('speaking')" style="cursor:pointer">
+        <div class="stat-icon orange">🎙️</div>
+        <div class="stat-info">
+          <h3 id="stat-speaking">0</h3>
+          <p>口语练习</p>
+        </div>
+      </div>
+      <div class="stat-card" onclick="showPage('daily')" style="cursor:pointer">
+        <div class="stat-icon blue">📋</div>
+        <div class="stat-info">
+          <h3 id="stat-daily">0%</h3>
+          <p>今日完成</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <h3 style="margin-bottom:16px;font-size:16px">📊 本周学习趋势</h3>
+      <div class="weekly-chart" id="weeklyChart"></div>
+      <div style="height:24px"></div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card" style="cursor:pointer" onclick="showPage('flashcards')">
+        <div style="font-size:32px;margin-bottom:12px">🃏</div>
+        <h3 style="margin-bottom:8px">词汇闪卡</h3>
+        <p style="font-size:13px;color:var(--text-secondary)">牛津3000核心词汇，记忆巩固首选</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('typing')">
+        <div style="font-size:32px;margin-bottom:12px">⌨️</div>
+        <h3 style="margin-bottom:8px">打字练词</h3>
+        <p style="font-size:13px;color:var(--text-secondary)">边打边记，强化拼写肌肉记忆</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('speaking')">
+        <div style="font-size:32px;margin-bottom:12px">🎙️</div>
+        <h3 style="margin-bottom:8px">口语跟读</h3>
+        <p style="font-size:13px;color:var(--text-secondary)">AI语音识别，实时评分纠音</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('sentence')">
+        <div style="font-size:32px;margin-bottom:12px">✏️</div>
+        <h3 style="margin-bottom:8px">造句练习</h3>
+        <p style="font-size:13px;color:var(--text-secondary)">从中文到英文，语法结构训练</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('reading')">
+        <div style="font-size:32px;margin-bottom:12px">📖</div>
+        <h3 style="margin-bottom:8px">阅读提高</h3>
+        <p style="font-size:13px;color:var(--text-secondary)">分级阅读，点击查词，循序渐进</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPage('daily')">
+        <div style="font-size:32px;margin-bottom:12px">📋</div>
+        <h3 style="margin-bottom:8px">今日计划</h3>
+        <p style="font-size:13px;color:var(--text-secondary)">每日任务清单，养成学习习惯</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASHCARD PAGE -->
+  <div class="page" id="page-flashcards">
+    <div class="page-header">
+      <h2>🃏 词汇闪卡</h2>
+      <p>点击卡片查看释义，选择认识或不认识</p>
+    </div>
+
+    <div class="level-selector" id="flashcardLevelSelector"></div>
+
+    <div class="flashcard-container">
+      <div class="flashcard-progress" id="flashcardProgress">第 1 / 20 个</div>
+
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-inner" id="flashcardInner">
+          <div class="flashcard-front">
+            <div class="word" id="fcWord">—</div>
+            <div class="phonetic" id="fcPhonetic">—</div>
+            <div class="hint">点击翻卡查看释义</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="meaning" id="fcMeaning">—</div>
+            <div class="example" id="fcExample">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <button class="btn btn-danger btn-lg" onclick="markWord(false)">❌ 不认识</button>
+        <button class="btn btn-success btn-lg" onclick="markWord(true)">✅ 认识</button>
+      </div>
+
+      <button class="btn btn-outline" onclick="speakWord(currentCard.word)" style="margin-top:8px">
+        🔊 听发音
+      </button>
+    </div>
+  </div>
+
+  <!-- TYPING PAGE -->
+  <div class="page" id="page-typing">
+    <div class="page-header">
+      <h2>⌨️ 打字练词</h2>
+      <p>看着单词快速输入，强化拼写记忆</p>
+    </div>
+
+    <div class="level-selector" id="typingLevelSelector"></div>
+
+    <div class="typing-area">
+      <div class="typing-word-display">
+        <div class="word" id="typingWord">—</div>
+        <div class="meaning-hint" id="typingHint">—</div>
+      </div>
+
+      <div class="typing-input-wrapper">
+        <input type="text" class="typing-input" id="typingInput"
+               placeholder="在这里输入单词..." autocomplete="off" autofocus>
+      </div>
+
+      <div class="typing-stats">
+        <div class="typing-stat">
+          <div class="value" id="typingCorrect">0</div>
+          <div class="label">正确</div>
+        </div>
+        <div class="typing-stat">
+          <div class="value" id="typingWrong">0</div>
+          <div class="label">错误</div>
+        </div>
+        <div class="typing-stat">
+          <div class="value" id="typingStreak">0</div>
+          <div class="label">连续</div>
+        </div>
+        <div class="typing-stat">
+          <div class="value" id="typingAccuracy">0%</div>
+          <div class="label">正确率</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-primary" onclick="startTyping()">🔄 开始新游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEAKING PAGE -->
+  <div class="page" id="page-speaking">
+    <div class="page-header">
+      <h2>🎙️ 口语跟读</h2>
+      <p>朗读句子，AI 帮你纠正发音</p>
+    </div>
+
+    <div class="speaking-area">
+      <div class="speak-sentence" id="speakSentence">
+        <div class="sentence" id="speakText">Hello, how are you?</div>
+        <div class="translation" id="speakTranslation">你好，你好吗？</div>
+      </div>
+
+      <button class="mic-btn" id="micBtn" onclick="toggleListening()">
+        🎤
+      </button>
+      <p style="margin-top:12px;color:var(--text-secondary);font-size:13px" id="micStatus">点击麦克风开始跟读</p>
+
+      <div class="score-display" id="speakScore"></div>
+      <div class="speak-result" id="speakResult" style="display:none"></div>
+
+      <div style="margin-top:20px;display:flex;gap:12px;justify-content:center">
+        <button class="btn btn-outline" onclick="prevSentence()">⬅️ 上一句</button>
+        <button class="btn btn-primary" onclick="nextSentence()">➡️ 下一句</button>
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn btn-outline btn-sm" onclick="speakSentence(currentSentence.text)">
+          🔊 听示范发音
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENTENCE PAGE -->
+  <div class="page" id="page-sentence">
+    <div class="page-header">
+      <h2>✏️ 造句练习</h2>
+      <p>将中文翻译成英文，点击单词积木组成句子</p>
+    </div>
+
+    <div class="sentence-builder">
+      <div class="sb-prompt">
+        <div class="chinese" id="sbChinese">—</div>
+        <div class="hint" id="sbHint">点击下方单词，按正确顺序排列</div>
+      </div>
+
+      <div class="section-title">你的答案</div>
+      <div class="answer-area" id="answerArea"></div>
+
+      <div class="section-title" style="margin-top:16px">单词库</div>
+      <div class="word-bank" id="wordBank"></div>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:20px">
+        <button class="btn btn-outline" onclick="clearAnswer()">🗑️ 清空</button>
+        <button class="btn btn-primary" onclick="checkSentence()">✅ 检查答案</button>
+        <button class="btn btn-outline" onclick="nextSentenceBuilder()">➡️ 下一题</button>
+      </div>
+
+      <div class="speak-result" id="sbResult" style="display:none;margin-top:16px"></div>
+
+      <div style="margin-top:16px;display:flex;gap:12px;justify-content:center">
+        <button class="btn btn-outline btn-sm" onclick="sbPrev()">⬅️ 上一题</button>
+        <button class="btn btn-outline btn-sm" onclick="showSbHint()">💡 提示</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- READING PAGE -->
+  <div class="page" id="page-reading">
+    <div class="page-header">
+      <h2>📖 阅读提高</h2>
+      <p>点击单词查看释义，点击"显示中文"查看全文翻译</p>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm" id="readingPrevBtn" onclick="prevReading()">⬅️ 上一篇文章</button>
+      <button class="btn btn-primary btn-sm" onclick="toggleReadingCn()" id="showCnBtn">🇨🇳 显示中文翻译</button>
+      <button class="btn btn-outline btn-sm" onclick="nextReading()">➡️ 下一篇文章</button>
+    </div>
+
+    <div class="reading-area">
+      <div class="reading-text" id="readingText">
+        <div class="en" id="readingEn"></div>
+        <div class="cn" id="readingCn"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:16px">
+      <span style="color:var(--text-secondary);font-size:13px" id="readingCounter">第 1 / 10 篇</span>
+    </div>
+  </div>
+
+  <!-- DAILY PLAN PAGE -->
+  <div class="page" id="page-daily">
+    <div class="page-header">
+      <h2>📋 今日学习计划</h2>
+      <p>完成所有任务，养成每天学习的习惯</p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:14px;color:var(--text-secondary)">今日完成进度</span>
+        <span style="font-size:14px;font-weight:600;color:var(--primary)" id="dailyPercent">0%</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="dailyProgressBar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="daily-plan" id="dailyPlan"></div>
+
+    <div style="text-align:center;margin-top:24px">
+      <button class="btn btn-outline" onclick="resetDailyPlan()">🔄 重置今日计划</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div class="page" id="page-settings">
+    <div class="page-header">
+      <h2>⚙️ 设置</h2>
+      <p>自定义学习参数</p>
+    </div>
+
+    <div class="settings-group">
+      <h3>📝 词汇量设置</h3>
+      <div class="setting-row">
+        <label>每次闪卡练习数量</label>
+        <select id="settingCardCount" onchange="saveSetting('cardCount', this.value)">
+          <option value="10">10 个</option>
+          <option value="20" selected>20 个</option>
+          <option value="30">30 个</option>
+          <option value="50">50 个</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>打字练习每轮数量</label>
+        <select id="settingTypingCount" onchange="saveSetting('typingCount', this.value)">
+          <option value="10">10 个</option>
+          <option value="15">15 个</option>
+          <option value="20" selected>20 个</option>
+          <option value="30">30 个</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h3>📖 阅读设置</h3>
+      <div class="setting-row">
+        <label>自动高亮生词</label>
+        <div class="toggle on" id="settingAutoHighlight" onclick="toggleSetting('autoHighlight', this)"></div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h3>📊 数据统计</h3>
+      <div class="setting-row">
+        <label>总学习天数</label>
+        <span id="statTotalDays" style="font-weight:600">0 天</span>
+      </div>
+      <div class="setting-row">
+        <label>累计学习单词</label>
+        <span id="statTotalWords" style="font-weight:600">0 个</span>
+      </div>
+      <div class="setting-row">
+        <label>口语练习次数</label>
+        <span id="statSpeakCount" style="font-weight:600">0 次</span>
+      </div>
+      <div class="setting-row">
+        <label>造句练习次数</label>
+        <span id="statSbCount" style="font-weight:600">0 次</span>
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn btn-danger btn-sm" onclick="resetAllData()">🗑️ 清除所有数据</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Vocabulary Popup -->
+<div class="vocab-popup" id="vocabPopup">
+  <div id="vocabWord" style="font-weight:700;margin-bottom:4px"></div>
+  <div id="vocabMeaning"></div>
+</div>
+
+<!-- Confetti Container -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ==================== DATA ====================
+const VOCABULARY = {
+  easy: [
+    { word: "apple", phonetic: "/ˈæp.əl/", meaning: "苹果", example: "I eat an <em>apple</em> every day." },
+    { word: "book", phonetic: "/bʊk/", meaning: "书；书籍", example: "She is reading a <em>book</em>." },
+    { word: "cat", phonetic: "/kæt/", meaning: "猫", example: "The <em>cat</em> is sleeping on the sofa." },
+    { word: "dog", phonetic: "/dɒɡ/", meaning: "狗", example: "My <em>dog</em> likes to play in the park." },
+    { word: "egg", phonetic: "/eɡ/", meaning: "鸡蛋", example: "I had two <em>eggs</em> for breakfast." },
+    { word: "fish", phonetic: "/fɪʃ/", meaning: "鱼", example: "There are many <em>fish</em> in the river." },
+    { word: "good", phonetic: "/ɡʊd/", meaning: "好的", example: "This is a <em>good</em> idea." },
+    { word: "happy", phonetic: "/ˈhæp.i/", meaning: "快乐的", example: "I feel <em>happy</em> today." },
+    { word: "idea", phonetic: "/aɪˈdɪə/", meaning: "主意；想法", example: "That's a great <em>idea</em>!" },
+    { word: "jump", phonetic: "/dʒʌmp/", meaning: "跳", example: "The rabbit can <em>jump</em> very high." },
+    { word: "king", phonetic: "/kɪŋ/", meaning: "国王", example: "The <em>king</em> lives in a castle." },
+    { word: "lemon", phonetic: "/ˈlem.ən/", meaning: "柠檬", example: "Lemon tea is very refreshing." },
+    { word: "mother", phonetic: "/ˈmʌð.ər/", meaning: "母亲", example: "My <em>mother</em> cooks delicious food." },
+    { word: "nice", phonetic: "/naɪs/", meaning: "友好的；好的", example: "It's very <em>nice</em> of you." },
+    { word: "orange", phonetic: "/ˈɒr.ɪndʒ/", meaning: "橙子；橙色", example: "I like to drink <em>orange</em> juice." },
+    { word: "pen", phonetic: "/pen/", meaning: "钢笔", example: "Can I borrow your <em>pen</em>?" },
+    { word: "queen", phonetic: "/kwiːn/", meaning: "女王；王后", example: "The <em>queen</em> wears a golden crown." },
+    { word: "rain", phonetic: "/reɪn/", meaning: "雨", example: "It will <em>rain</em> tomorrow." },
+    { word: "sun", phonetic: "/sʌn/", meaning: "太阳", example: "The <em>sun</em> is shining brightly." },
+    { word: "table", phonetic: "/ˈteɪ.bəl/", meaning: "桌子", example: "Please put it on the <em>table</em>." },
+    { word: "umbrella", phonetic: "/ʌmˈbrel.ə/", meaning: "雨伞", example: "Take an <em>umbrella</em>, it might rain." },
+    { word: "water", phonetic: "/ˈwɔː.tər/", meaning: "水", example: "I need some <em>water</em>." },
+    { word: "yellow", phonetic: "/ˈjel.əʊ/", meaning: "黄色的", example: "The banana is <em>yellow</em>." },
+    { word: "zoo", phonetic: "/zuː/", meaning: "动物园", example: "We went to the <em>zoo</em> yesterday." },
+    { word: "family", phonetic: "/ˈfæm.əl.i/", meaning: "家庭", example: "I love my <em>family</em>." },
+    { word: "school", phonetic: "/skuːl/", meaning: "学校", example: "I go to <em>school</em> by bus." },
+    { word: "friend", phonetic: "/frend/", meaning: "朋友", example: "She is my best <em>friend</em>." },
+    { word: "house", phonetic: "/haʊs/", meaning: "房子", example: "We live in a big <em>house</em>." },
+    { word: "teacher", phonetic: "/ˈtiː.tʃər/", meaning: "老师", example: "My <em>teacher</em> is very kind." },
+    { word: "color", phonetic: "/ˈkʌl.ər/", meaning: "颜色", example: "What <em>color</em> do you like?" },
+  ],
+  medium: [
+    { word: "achieve", phonetic: "/əˈtʃiːv/", meaning: "达到；取得", example: "She <em>achieved</em> her goal through hard work." },
+    { word: "beautiful", phonetic: "/ˈbjuː.tɪ.fəl/", meaning: "美丽的", example: "The flowers are very <em>beautiful</em>." },
+    { word: "challenge", phonetic: "/ˈtʃæl.ɪndʒ/", meaning: "挑战", example: "This is a big <em>challenge</em> for me." },
+    { word: "different", phonetic: "/ˈdɪf.ər.ənt/", meaning: "不同的", example: "Everyone is <em>different</em>." },
+    { word: "important", phonetic: "/ɪmˈpɔː.tənt/", meaning: "重要的", example: "Health is very <em>important</em>." },
+    { word: "knowledge", phonetic: "/ˈnɒl.ɪdʒ/", meaning: "知识", example: "<em>Knowledge</em> is power." },
+    { word: "language", phonetic: "/ˈlæŋ.ɡwɪdʒ/", meaning: "语言", example: "English is a global <em>language</em>." },
+    { word: "necessary", phonetic: "/ˈnes.ə.ser.i/", meaning: "必要的", example: "Sleep is <em>necessary</em> for health." },
+    { word: "opportunity", phonetic: "/ˌɒp.əˈtjuː.nə.ti/", meaning: "机会", example: "Don't miss this <em>opportunity</em>." },
+    { word: "popular", phonetic: "/ˈpɒp.jə.lər/", meaning: "流行的；受欢迎的", example: "This song is very <em>popular</em>." },
+    { word: "question", phonetic: "/ˈkwestʃ.ən/", meaning: "问题", example: "May I ask a <em>question</em>?" },
+    { word: "remember", phonetic: "/rɪˈmem.bər/", meaning: "记住；回忆", example: "I <em>remember</em> that day clearly." },
+    { word: "successfully", phonetic: "/səkˈses.fəli/", meaning: "成功地", example: "She <em>successfully</em> passed the exam." },
+    { word: "temperature", phonetic: "/ˈtem.prə.tʃər/", meaning: "温度；体温", example: "The <em>temperature</em> is rising today." },
+    { word: "understand", phonetic: "/ˌʌn.dəˈstænd/", meaning: "理解", example: "I <em>understand</em> what you mean." },
+    { word: "weather", phonetic: "/ˈweð.ər/", meaning: "天气", example: "The <em>weather</em> is nice today." },
+    { word: "experience", phonetic: "/ɪkˈspɪə.ri.əns/", meaning: "经验；经历", example: "She has a lot of teaching <em>experience</em>." },
+    { word: "government", phonetic: "/ˈɡʌv.ən.mənt/", meaning: "政府", example: "The <em>government</em> made a new policy." },
+    { word: "information", phonetic: "/ˌɪn.fəˈmeɪ.ʃən/", meaning: "信息", example: "I need more <em>information</em> about this." },
+    { word: "environment", phonetic: "/ɪnˈvaɪ.rən.mənt/", meaning: "环境", example: "We should protect the <em>environment</em>." },
+    { word: "education", phonetic: "/ˌedʒ.ʊˈkeɪ.ʃən/", meaning: "教育", example: "<em>Education</em> is the key to success." },
+    { word: "traditional", phonetic: "/trəˈdɪʃ.ən.əl/", meaning: "传统的", example: "This is a <em>traditional</em> festival." },
+    { word: "communicate", phonetic: "/kəˈmjuː.nɪ.keɪt/", meaning: "交流；沟通", example: "We <em>communicate</em> by email." },
+    { word: "develop", phonetic: "/dɪˈvel.əp/", meaning: "发展；开发", example: "We need to <em>develop</em> new skills." },
+    { word: "improve", phonetic: "/ɪmˈpruːv/", meaning: "提高；改善", example: "I want to <em>improve</em> my English." },
+  ],
+  hard: [
+    { word: "accomplish", phonetic: "/əˈkʌm.plɪʃ/", meaning: "完成；实现", example: "She <em>accomplished</em> all her goals." },
+    { word: "appreciate", phonetic: "/əˈpriː.ʃi.eɪt/", meaning: "欣赏；感激", example: "I <em>appreciate</em> your help." },
+    { word: "circumstance", phonetic: "/ˈsɜː.kəm.stæns/", meaning: "情况；环境", example: "Under no <em>circumstance</em> should you give up." },
+    { word: "consequence", phonetic: "/ˈkɒn.sɪ.kwəns/", meaning: "结果；后果", example: "Every action has its <em>consequence</em>." },
+    { word: "demonstrate", phonetic: "/ˈdem.ən.streɪt/", meaning: "展示；证明", example: "Let me <em>demonstrate</em> how it works." },
+    { word: "enthusiasm", phonetic: "/ɪnˈθjuː.zi.æz.əm/", meaning: "热情；热忱", example: "She shows great <em>enthusiasm</em> for learning." },
+    { word: "fundamental", phonetic: "/ˌfʌn.dəˈmen.təl/", meaning: "基本的；根本的", example: "This is a <em>fundamental</em> principle." },
+    { word: "independent", phonetic: "/ˌɪn.dɪˈpen.dənt/", meaning: "独立的", example: "She is a very <em>independent</em> woman." },
+    { word: "magnificent", phonetic: "/mæɡˈnɪf.ɪ.sənt/", meaning: "壮丽的；极好的", example: "The view is absolutely <em>magnificent</em>." },
+    { word: "perspective", phonetic: "/pəˈspek.tɪv/", meaning: "观点；视角", example: "Try to see it from a different <em>perspective</em>." },
+    { word: "sophisticated", phonetic: "/səˈfɪs.tɪ.keɪ.tɪd/", meaning: "复杂的；精密的", example: "This is a very <em>sophisticated</em> machine." },
+    { word: "unprecedented", phonetic: "/ʌnˈpres.ɪ.den.tɪd/", meaning: "史无前例的", example: "This is an <em>unprecedented</em> situation." },
+    { word: "comprehensive", phonetic: "/ˌkɒm.prɪˈhen.sɪv/", meaning: "全面的；综合的", example: "We need a <em>comprehensive</em> plan." },
+    { word: "controversial", phonetic: "/ˌkɒn.trəˈvɜː.ʃəl/", meaning: "有争议的", example: "This is a <em>controversial</em> topic." },
+    { word: "extraordinary", phonetic: "/ɪkˈstrɔː.dɪn.ər.i/", meaning: "非凡的；特别的", example: "She has <em>extraordinary</em> talent." },
+    { word: "phenomenon", phonetic: "/fɪˈnɒm.ɪ.nən/", meaning: "现象", example: "This is a natural <em>phenomenon</em>." },
+    { word: "sacrifice", phonetic: "/ˈsæk.rɪ.faɪs/", meaning: "牺牲；献出", example: "Parents often <em>sacrifice</em> for their children." },
+    { word: "significant", phonetic: "/sɪɡˈnɪf.ɪ.kənt/", meaning: "重要的；显著的", example: "There has been a <em>significant</em> improvement." },
+    { word: "temporary", phonetic: "/ˈtem.pər.ər.i/", meaning: "暂时的；临时的", example: "This is only a <em>temporary</em> solution." },
+    { word: "vocabulary", phonetic: "/vəˈkæb.jə.lər.i/", meaning: "词汇", example: "Reading helps build your <em>vocabulary</em>." },
+  ]
+};
+
+const SENTENCES = [
+  { text: "Hello, how are you?", translation: "你好，你好吗？", keywords: ["Hello", ",", "how", "are", "you", "?"] },
+  { text: "I like to read books.", translation: "我喜欢看书。", keywords: ["I", "like", "to", "read", "books", "."] },
+  { text: "She goes to school every day.", translation: "她每天去学校。", keywords: ["She", "goes", "to", "school", "every", "day", "."] },
+  { text: "The weather is nice today.", translation: "今天天气很好。", keywords: ["The", "weather", "is", "nice", "today", "."] },
+  { text: "I have a big family.", translation: "我有一个大家庭。", keywords: ["I", "have", "a", "big", "family", "."] },
+  { text: "My mother cooks dinner every evening.", translation: "我妈妈每天晚上做晚饭。", keywords: ["My", "mother", "cooks", "dinner", "every", "evening", "."] },
+  { text: "We should protect the environment.", translation: "我们应该保护环境。", keywords: ["We", "should", "protect", "the", "environment", "."] },
+  { text: "Learning English is very important.", translation: "学英语非常重要。", keywords: ["Learning", "English", "is", "very", "important", "."] },
+  { text: "I want to improve my spoken English.", translation: "我想提高我的英语口语。", keywords: ["I", "want", "to", "improve", "my", "spoken", "English", "."] },
+  { text: "Practice makes perfect.", translation: "熟能生巧。", keywords: ["Practice", "makes", "perfect", "."] },
+  { text: "Education is the key to success.", translation: "教育是成功的关键。", keywords: ["Education", "is", "the", "key", "to", "success", "."] },
+  { text: "I always try my best.", translation: "我总是尽我最大努力。", keywords: ["I", "always", "try", "my", "best", "."] },
+  { text: "Reading helps us learn new words.", translation: "阅读帮助我们学习新单词。", keywords: ["Reading", "helps", "us", "learn", "new", "words", "."] },
+  { text: "She speaks English very well.", translation: "她英语说得很好。", keywords: ["She", "speaks", "English", "very", "well", "."] },
+  { text: "I need to practice more every day.", translation: "我每天需要多练习。", keywords: ["I", "need", "to", "practice", "more", "every", "day", "."] },
+];
+
+const BUILDING_SENTENCES = [
+  { chinese: "我喜欢苹果。", answer: "I like apples.", words: ["I", "like", "apples", ".", "to", "eat", "happy", "the"] },
+  { chinese: "她每天去学校。", answer: "She goes to school every day.", words: ["She", "goes", "to", "school", "every", "day", ".", "likes", "the"] },
+  { chinese: "天气很好。", answer: "The weather is nice today.", words: ["The", "weather", "is", "nice", "today", ".", "bad", "we"] },
+  { chinese: "我爱我的家人。", answer: "I love my family.", words: ["I", "love", "my", "family", ".", "hate", "your", "the"] },
+  { chinese: "这本书很有趣。", answer: "This book is very interesting.", words: ["This", "book", "is", "very", "interesting", ".", "that", "was", "boring"] },
+  { chinese: "我们明天去公园。", answer: "We go to the park tomorrow.", words: ["We", "go", "to", "the", "park", "tomorrow", ".", "went", "yesterday"] },
+  { chinese: "她是一名老师。", answer: "She is a teacher.", words: ["She", "is", "a", "teacher", ".", "he", "was", "doctor"] },
+  { chinese: "我喜欢听音乐。", answer: "I like listening to music.", words: ["I", "like", "listening", "to", "music", ".", "dislike", "the"] },
+  { chinese: "猫在桌子上。", answer: "The cat is on the table.", words: ["The", "cat", "is", "on", "the", "table", ".", "under", "chair"] },
+  { chinese: "今天是星期一。", answer: "Today is Monday.", words: ["Today", "is", "Monday", ".", "yesterday", "was", "Tuesday", "the"] },
+];
+
+const READING_ARTICLES = [
+  {
+    title: "My Day",
+    en: "I wake up at seven o'clock every morning. After breakfast, I go to work by bus. I start working at nine and finish at six in the evening. In my free time, I like to read books and listen to music. On weekends, I usually visit my parents or go shopping with friends. I think a balanced life is important for happiness.",
+    cn: "我每天早上七点起床。早餐后，我乘公交车去上班。我从九点工作到晚上六点。空闲时间，我喜欢看书和听音乐。周末，我通常去看望父母或与朋友一起购物。我认为平衡的生活对幸福很重要。",
+    words: { wake: "醒来", breakfast: "早餐", morning: "早晨", work: "工作", free: "自由的", time: "时间", read: "读", listen: "听", music: "音乐", weekend: "周末", usually: "通常", visit: "看望", parents: "父母", friends: "朋友", balanced: "平衡的", life: "生活", important: "重要的", happiness: "幸福" }
+  },
+  {
+    title: "My Favorite Food",
+    en: "My favorite food is dumplings. My mother makes them every Sunday. We usually have them with vinegar and garlic. Dumplings look like little ingots, which means wealth and good luck. I also like eating noodles because they are long and thin. Noodles represent a long life in Chinese culture. Both foods are delicious and healthy.",
+    cn: "我最喜欢的食物是饺子。我妈妈每个星期日都包。我们通常配醋和蒜吃。饺子看起来像小元宝，意味着财富和好运。我也喜欢吃面条，因为它们又长又细。在中国文化中，面条代表长寿。两种食物都美味又健康。",
+    words: { favorite: "最喜欢的", dumplings: "饺子", vinegar: "醋", garlic: "大蒜", means: "意味着", wealth: "财富", good: "好的", luck: "运气", also: "也", eating: "吃", because: "因为", long: "长的", thin: "瘦的/细的", represent: "代表", culture: "文化", both: "两者都", delicious: "美味的", healthy: "健康的" }
+  },
+  {
+    title: "Learning English",
+    en: "Learning English takes time and practice. First, you should read more English books and articles. Second, try to speak English with your friends every day. Third, watch English movies with subtitles. Don't be afraid of making mistakes. Every mistake is a chance to learn. Remember, practice makes perfect!",
+    cn: "学习英语需要时间和练习。首先，你应该多读英文书籍和文章。其次，试着每天和朋友说英语。第三，看带字幕的英语电影。不要害怕犯错。每个错误都是一个学习的机会。记住，熟能生巧！",
+    words: { takes: "花费（时间）", practice: "练习", first: "首先", should: "应该", read: "读", more: "更多的", second: "其次", try: "尝试", speak: "说", third: "第三", watch: "看", movies: "电影", subtitles: "字幕", afraid: "害怕的", mistakes: "错误", chance: "机会", remember: "记住", perfect: "完美的" }
+  },
+  {
+    title: "The Four Seasons",
+    en: "There are four seasons in a year: spring, summer, autumn and winter. Spring is warm and colorful. Flowers bloom everywhere. Summer is hot and sunny. We can go swimming and eat ice cream. Autumn is cool and windy. The leaves turn yellow and red. Winter is cold and snowy. Children love to make snowmen. Each season has its own beauty.",
+    cn: "一年有四个季节：春、夏、秋、冬。春天温暖而多彩，花儿 Everywhere 绽放。夏天炎热晴朗，我们可以去游泳吃冰淇淋。秋天凉爽多风，树叶变黄变红。冬天寒冷多雪，孩子们喜欢堆雪人。每个季节都有自己的美。",
+    words: { seasons: "季节", spring: "春天", summer: "夏天", autumn: "秋天", winter: "冬天", warm: "温暖的", colorful: "多彩的", flowers: "花朵", bloom: "开花", hot: "热的", sunny: "晴朗的", swimming: "游泳", cool: "凉爽的", windy: "有风的", leaves: "树叶", cold: "冷的", snowy: "多雪的", children: "孩子们", snowmen: "雪人", each: "每个", beauty: "美丽" }
+  },
+  {
+    title: "My Best Friend",
+    en: "My best friend is named Lily. She is kind, smart, and funny. We have known each other for ten years. We study together and play after school. She always helps me when I have problems. Last week, she taught me how to ride a bicycle. I was very grateful. A true friend is someone who stands by you no matter what.",
+    cn: "我最好的朋友叫莉莉。她善良、聪明又有趣。我们认识十年了。我们一起学习，放学后一起玩耍。每当我有问题时，她总是帮助我。上周，她教我骑自行车。我非常感激。真正的朋友是无论发生什么都会陪伴你的人。",
+    words: { best: "最好的", friend: "朋友", named: "名叫", kind: "善良的", smart: "聪明的", funny: "有趣的", known: "认识（know的过去分词）", study: "学习", together: "一起", always: "总是", helps: "帮助", problems: "问题", taught: "教（teach的过去式）", bicycle: "自行车", grateful: "感激的", true: "真正的", stands: "支持/站立", by: "在旁边", no: "不", matter: " matters", whatever: "无论什么" }
+  },
+  {
+    title: "Healthy Habits",
+    en: "Healthy habits are important for everyone. First, we should eat more fruits and vegetables. Fast food is tasty but not very healthy. Second, exercise is essential. You should do sports at least three times a week. Third, get enough sleep every night.八小时睡眠是最理想的。Finally, stay positive and never give up.",
+    cn: "健康习惯对每个人都很重要。首先，我们应该多吃水果和蔬菜。快餐好吃但不太健康。其次，锻炼是必不可少的。你应该每周至少运动三次。第三，每晚保证足够的睡眠。八小时睡眠是最理想的。最后，保持积极的心态，永不放弃。",
+    words: { healthy: "健康的", habits: "习惯", important: "重要的", eat: "吃", fruits: "水果", vegetables: "蔬菜", fast: "快的", tasty: "美味的", exercise: "锻炼", essential: "必要的", sports: "运动", least: "最少的", times: "次数", sleep: "睡眠", enough: "足够的", ideal: "理想的", finally: "最后", positive: "积极的", never: "从不", give: "给", up: "向上/放弃" }
+  },
+  {
+    title: "A Trip to the Zoo",
+    en: "Last weekend, my family and I went to the zoo. We saw many animals there. The elephants were huge and beautiful. The monkeys were very playful and funny. My daughter loved the pandas best because they are so cute. We took many photos and bought some souvenirs. It was a wonderful day, and we all had a great time.",
+    cn: "上个周末，我和家人去了动物园。我们在那里看到了许多动物。大象巨大而美丽。猴子非常顽皮有趣。我女儿最喜欢熊猫，因为它们太可爱了。我们拍了很多照片，买了一些纪念品。这是美好的一天，我们都玩得很开心。",
+    words: { weekend: "周末", family: "家庭", went: "去（go的过去式）", zoo: "动物园", saw: "看见（see的过去式）", many: "许多", animals: "动物", elephants: "大象", huge: "巨大的", beautiful: "美丽的", monkeys: "猴子", playful: "顽皮的", loved: "爱（love的过去式）", pandas: "熊猫", cute: "可爱的", took: "拿（take的过去式）", photos: "照片", bought: "买（buy的过去式）", souvenirs: "纪念品", wonderful: "精彩的", time: "时间/时光" }
+  },
+  {
+    title: "My Hobby",
+    en: "My hobby is painting. I started painting three years ago when I was twelve. At first, I only drew simple pictures. But with practice, I learned to paint landscapes and portraits. My favorite subject is nature. I like to capture the beauty of mountains, rivers, and flowers. Painting helps me relax and express my feelings. It is also a great way to share my thoughts with others.",
+    cn: "我的爱好是绘画。三年前我开始学画，那时我十二岁。起初，我只画简单的画。但通过练习，我学会了画风景和肖像。我最喜欢主题是大自然。我喜欢捕捉山、河、花的美丽。绘画帮助我放松和表达情感。这也是与他人分享我想法的好方法。",
+    words: { hobby: "爱好", painting: "绘画", started: "开始（start的过去式）", years: "年", ago: "以前", simple: "简单的", pictures: "图片", practice: "练习", learned: "学会（learn的过去式）", landscapes: "风景画", portraits: "肖像画", favorite: "最喜欢的", subject: "主题", nature: "自然", like: "喜欢", capture: "捕捉", beauty: "美丽", relax: "放松", express: "表达", feelings: "情感", great: "伟大的/棒的", way: "方法", share: "分享", thoughts: "想法" }
+  },
+  {
+    title: "About Travel",
+    en: "Traveling is one of the most exciting activities in life. It helps us broaden our horizons and learn about different cultures. When we travel, we can taste local food, visit famous places, and meet new people. Some people prefer traveling by plane because it is fast. Others like traveling by train to enjoy the scenery along the way. No matter how we travel, the journey itself is the best part.",
+    cn: "旅行是人生中最令人兴奋的活动之一。它帮助我们开阔视野，了解不同的文化。旅行时，我们可以品尝当地美食，参观著名景点，结识新朋友。有些人喜欢坐飞机旅行因为很快。其他人喜欢坐火车旅行来欣赏沿途的风景。无论我们如何旅行，旅程本身就是最好的部分。",
+    words: { traveling: "旅行", exciting: "令人兴奋的", activities: "活动", broaden: "拓宽", horizons: "视野", learn: "学习", cultures: "文化", taste: "品尝", local: "当地的", famous: "著名的", places: "地方", meet: "遇见", prefer: "更喜欢", plane: "飞机", fast: "快的", enjoy: "享受", scenery: "风景", along: "沿着", journey: "旅程", itself: "本身", best: "最好的", part: "部分" }
+  },
+  {
+    title: "My Dream Job",
+    en: "My dream job is to become a teacher. I think teaching is one of the most meaningful professions. Teachers not only impart knowledge but also shape students' characters. When I was young, my English teacher encouraged me to keep learning. That experience inspired me to want to be a teacher too. I hope to help my future students discover their potential and believe in themselves.",
+    cn: "我的梦想工作是成为一名老师。我认为教学是最有意义的职业之一。教师不仅传授知识，还塑造学生的品格。小时候，我的英语老师鼓励我不断学习。那段经历激励我也想成为老师。我希望帮助我的未来学生发现他们的潜力，相信自己。",
+    words: { dream: "梦想", become: "成为", teaching: "教学", meaningful: "有意义的", professions: "职业", not: "不", only: "只", impart: "传授", knowledge: "知识", shape: "塑造", characters: "品格", young: "年轻的", encouraged: "鼓励", keep: "保持", experience: "经历", inspired: "激励", hope: "希望", future: "未来的", discover: "发现", potential: "潜力", believe: "相信", themselves: "他们自己" }
+  }
+];
+
+// ==================== STATE ====================
+let state = {
+  currentPage: 'home',
+  flashcardLevel: 'easy',
+  flashcardIndex: 0,
+  flashcardCards: [],
+  flashcardKnown: 0,
+  flashcardUnknown: 0,
+  typingLevel: 'easy',
+  typingWord: null,
+  typingCorrect: 0,
+  typingWrong: 0,
+  typingStreak: 0,
+  typingMaxStreak: 0,
+  typingTotal: 0,
+  typingRound: 0,
+  typingMaxRound: 20,
+  speakingIndex: 0,
+  isListening: false,
+  recognition: null,
+  buildingIndex: 0,
+  buildingAnswer: [],
+  buildingUsed: [],
+  readingIndex: 0,
+  showChinese: false,
+};
+
+let settings = {
+  cardCount: 20,
+  typingCount: 20,
+  autoHighlight: true,
+};
+
+// ==================== LOCAL STORAGE ====================
+function loadStats() {
+  try {
+    return JSON.parse(localStorage.getItem('eng_stats') || '{}');
+  } catch { return {}; }
+}
+
+function saveStats(stats) {
+  localStorage.setItem('eng_stats', JSON.stringify(stats));
+}
+
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem('eng_settings') || '{}');
+    Object.assign(settings, s);
+  } catch {}
+}
+
+function saveSetting(key, value) {
+  settings[key] = value;
+  localStorage.setItem('eng_settings', JSON.stringify(settings));
+}
+
+function loadDailyPlan() {
+  try {
+    const today = new Date().toDateString();
+    const data = JSON.parse(localStorage.getItem('eng_daily') || '{}');
+    if (data.date !== today) {
+      return createNewDailyPlan();
+    }
+    return data.tasks || [];
+  } catch {
+    return createNewDailyPlan();
+  }
+}
+
+function createNewDailyPlan() {
+  return {
+    date: new Date().toDateString(),
+    tasks: [
+      { id: 1, name: "词汇闪卡", desc: "学习 20 个新单词", duration: "15min", done: false, action: "flashcards" },
+      { id: 2, name: "打字练词", desc: "完成一轮打字练习", duration: "10min", done: false, action: "typing" },
+      { id: 3, name: "口语跟读", desc: "跟读 5 个句子", duration: "15min", done: false, action: "speaking" },
+      { id: 4, name: "造句练习", desc: "完成 5 道造句题", duration: "10min", done: false, action: "sentence" },
+      { id: 5, name: "阅读提高", desc: "阅读 1 篇文章", duration: "10min", done: false, action: "reading" },
+    ]
+  };
+}
+
+function saveDailyPlan(plan) {
+  localStorage.setItem('eng_daily', JSON.stringify(plan));
+}
+
+// ==================== NAVIGATION ====================
+function showPage(page) {
+  state.currentPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+
+  // Page init
+  if (page === 'home') initHome();
+  if (page === 'flashcards') initFlashcards();
+  if (page === 'typing') initTyping();
+  if (page === 'speaking') initSpeaking();
+  if (page === 'sentence') initSentenceBuilder();
+  if (page === 'reading') initReading();
+  if (page === 'daily') initDaily();
+  if (page === 'settings') initSettings();
+
+  // Close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+// ==================== HOME ====================
+function initHome() {
+  const stats = loadStats();
+  document.getElementById('stat-words').textContent = stats.totalWords || 0;
+  document.getElementById('stat-typing').textContent = stats.totalTyping || 0;
+  document.getElementById('stat-speaking').textContent = stats.totalSpeaking || 0;
+
+  const plan = loadDailyPlan();
+  const done = plan.filter(t => t.done).length;
+  const total = plan.length;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('stat-daily').textContent = pct + '%';
+
+  renderWeeklyChart();
+}
+
+function renderWeeklyChart() {
+  const stats = loadStats();
+  const chart = document.getElementById('weeklyChart');
+  const days = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  let maxVal = 1;
+  const values = days.map((_, i) => {
+    const v = stats.weekly[i] || 0;
+    if (v > maxVal) maxVal = v;
+    return v;
+  });
+
+  chart.innerHTML = days.map((day, i) => {
+    const h = Math.max(4, (values[i] / maxVal) * 100);
+    return `<div class="chart-bar" style="height:${h}px">
+      <span class="day-label">${day}</span>
+      <span class="bar-value">${values[i]}</span>
+    </div>`;
+  }).join('');
+}
+
+// ==================== FLASHCARDS ====================
+function initFlashcards() {
+  renderLevelSelector('flashcardLevelSelector', 'flashcard', (level) => {
+    state.flashcardLevel = level;
+    startFlashcards();
+  });
+  startFlashcards();
+}
+
+function renderLevelSelector(containerId, stateKey, callback) {
+  const container = document.getElementById(containerId);
+  const levels = [
+    { key: 'easy', label: '🟢 初级词汇' },
+    { key: 'medium', label: '🟡 中级词汇' },
+    { key: 'hard', label: '🔴 高级词汇' },
+  ];
+  container.innerHTML = levels.map(l => `
+    <button class="level-btn ${state[stateKey + 'Level'] === l.key ? 'active' : ''}"
+            onclick="selectLevel('${stateKey}', '${l.key}')">${l.label}</button>
+  `).join('');
+}
+
+function selectLevel(stateKey, level) {
+  state[stateKey + 'Level'] = level;
+  const container = stateKey === 'flashcard' ? 'flashcardLevelSelector' : 'typingLevelSelector';
+  renderLevelSelector(container, stateKey, () => {});
+  if (stateKey === 'flashcard') startFlashcards();
+  else startTyping();
+}
+
+function startFlashcards() {
+  const pool = [...VOCABULARY[state.flashcardLevel]];
+  shuffleArray(pool);
+  state.flashcardCards = pool.slice(0, settings.cardCount);
+  state.flashcardIndex = 0;
+  state.flashcardKnown = 0;
+  state.flashcardUnknown = 0;
+  showFlashcard();
+}
+
+function showFlashcard() {
+  if (state.flashcardIndex >= state.flashcardCards.length) {
+    showFlashcardComplete();
+    return;
+  }
+  const card = state.flashcardCards[state.flashcardIndex];
+  document.getElementById('fcWord').textContent = card.word;
+  document.getElementById('fcPhonetic').textContent = card.phonetic;
+  document.getElementById('fcMeaning').textContent = card.meaning;
+  document.getElementById('fcExample').innerHTML = card.example;
+  document.getElementById('flashcardProgress').textContent =
+    `第 ${state.flashcardIndex + 1} / ${state.flashcardCards.length} 个`;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function markWord(known) {
+  if (state.flashcardIndex >= state.flashcardCards.length) return;
+
+  const card = state.flashcardCards[state.flashcardIndex];
+  if (known) {
+    state.flashcardKnown++;
+    addWordToStats(card.word, true);
+  } else {
+    state.flashcardUnknown++;
+    addWordToStats(card.word, false);
+  }
+
+  state.flashcardIndex++;
+
+  // Animate
+  const fc = document.getElementById('flashcard');
+  fc.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+  fc.style.transform = known ? 'translateX(80px) rotate(10deg)' : 'translateX(-80px) rotate(-10deg)';
+  fc.style.opacity = '0';
+
+  setTimeout(() => {
+    fc.style.transform = 'none';
+    fc.style.opacity = '1';
+    showFlashcard();
+  }, 300);
+}
+
+function showFlashcardComplete() {
+  const total = state.flashcardCards.length;
+  const pct = Math.round(state.flashcardKnown / total * 100);
+  const msg = pct >= 80 ? '太棒了！掌握得很好！🎉' :
+              pct >= 50 ? '还不错，继续加油！💪' : '需要多复习，别灰心！📚';
+
+  document.getElementById('flashcard').innerHTML = `
+    <div class="flashcard-front" style="min-height:280px">
+      <div style="font-size:64px;margin-bottom:16px">🎯</div>
+      <div style="font-size:28px;font-weight:700;margin-bottom:8px">${total} 个词完成！</div>
+      <div style="font-size:18px;opacity:0.8">认识 ${state.flashcardKnown} 个 · 不认识 ${state.flashcardUnknown} 个</div>
+      <div style="font-size:16px;margin-top:12px;opacity:0.7">${msg}</div>
+      <button class="btn btn-primary" style="margin-top:24px" onclick="startFlashcards()">🔄 再来一轮</button>
+    </div>
+  `;
+  document.getElementById('flashcardProgress').textContent = '完成！';
+
+  // Update weekly stats
+  updateWeeklyStat(1);
+}
+
+// ==================== TYPING ====================
+function initTyping() {
+  renderLevelSelector('typingLevelSelector', 'typing', (level) => {
+    state.typingLevel = level;
+    startTyping();
+  });
+  startTyping();
+}
+
+function startTyping() {
+  state.typingCorrect = 0;
+  state.typingWrong = 0;
+  state.typingStreak = 0;
+  state.typingMaxStreak = 0;
+  state.typingTotal = 0;
+  state.typingRound = 0;
+  updateTypingStats();
+  nextTypingWord();
+}
+
+function nextTypingWord() {
+  const pool = [...VOCABULARY[state.typingLevel]];
+  shuffleArray(pool);
+  state.typingWord = pool[0];
+
+  document.getElementById('typingWord').textContent = state.typingWord.word;
+  document.getElementById('typingHint').textContent = state.typingWord.meaning;
+  document.getElementById('typingInput').value = '';
+  document.getElementById('typingInput').className = 'typing-input';
+  document.getElementById('typingInput').focus();
+}
+
+function checkTyping() {
+  const input = document.getElementById('typingInput');
+  const answer = input.value.trim().toLowerCase();
+  const correct = state.typingWord.word.toLowerCase();
+
+  state.typingTotal++;
+
+  if (answer === correct) {
+    state.typingCorrect++;
+    state.typingStreak++;
+    if (state.typingStreak > state.typingMaxStreak) state.typingMaxStreak = state.typingStreak;
+    input.className = 'typing-input correct';
+    addWordToStats(state.typingWord.word, true);
+
+    if (state.typingStreak === 5 || state.typingStreak === 10) {
+      showConfetti();
+    }
+  } else {
+    state.typingWrong++;
+    state.typingStreak = 0;
+    input.className = 'typing-input wrong';
+    addWordToStats(state.typingWord.word, false);
+  }
+
+  updateTypingStats();
+
+  setTimeout(() => {
+    nextTypingWord();
+  }, 500);
+}
+
+function updateTypingStats() {
+  document.getElementById('typingCorrect').textContent = state.typingCorrect;
+  document.getElementById('typingWrong').textContent = state.typingWrong;
+  document.getElementById('typingStreak').textContent = state.typingStreak;
+  const accuracy = state.typingTotal > 0 ? Math.round(state.typingCorrect / state.typingTotal * 100) : 0;
+  document.getElementById('typingAccuracy').textContent = accuracy + '%';
+}
+
+// ==================== SPEAKING ====================
+function initSpeaking() {
+  state.speakingIndex = 0;
+  showSpeakingSentence();
+
+  // Check speech support
+  if (!('SpeechRecognition' in window) && !('webkitSpeechRecognition' in window)) {
+    document.getElementById('micStatus').textContent = '⚠️ 您的浏览器不支持语音识别，请使用 Chrome 浏览器';
+    document.getElementById('micBtn').disabled = true;
+  }
+}
+
+function showSpeakingSentence() {
+  const s = SENTENCES[state.speakingIndex];
+  document.getElementById('speakText').textContent = s.text;
+  document.getElementById('speakTranslation').textContent = s.translation;
+  document.getElementById('speakScore').textContent = '';
+  document.getElementById('speakResult').style.display = 'none';
+}
+
+function nextSentence() {
+  state.speakingIndex = (state.speakingIndex + 1) % SENTENCES.length;
+  showSpeakingSentence();
+}
+
+function prevSentence() {
+  state.speakingIndex = (state.speakingIndex - 1 + SENTENCES.length) % SENTENCES.length;
+  showSpeakingSentence();
+}
+
+function toggleListening() {
+  if (state.isListening) {
+    stopListening();
+  } else {
+    startListening();
+  }
+}
+
+function startListening() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => {
+    state.isListening = true;
+    document.getElementById('micBtn').classList.add('listening');
+    document.getElementById('micStatus').textContent = '🔴 正在聆听...请朗读句子';
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    evaluatePronunciation(transcript);
+  };
+
+  recognition.onerror = (event) => {
+    console.log('Speech error:', event.error);
+    stopListening();
+    const resultEl = document.getElementById('speakResult');
+    resultEl.style.display = 'block';
+    resultEl.className = 'speak-result error';
+    if (event.error === 'no-speech') {
+      resultEl.textContent = '未检测到语音，请靠近麦克风重试';
+    } else if (event.error === 'not-allowed') {
+      resultEl.textContent = '请允许麦克风权限后重试';
+    } else {
+      resultEl.textContent = '识别失败，请重试';
+    }
+  };
+
+  recognition.onend = () => {
+    stopListening();
+  };
+
+  state.recognition = recognition;
+  recognition.start();
+}
+
+function stopListening() {
+  state.isListening = false;
+  if (state.recognition) {
+    try { state.recognition.stop(); } catch {}
+  }
+  document.getElementById('micBtn').classList.remove('listening');
+  document.getElementById('micStatus').textContent = '点击麦克风开始跟读';
+}
+
+function evaluatePronunciation(spoken) {
+  const target = SENTENCES[state.speakingIndex].text.toLowerCase().replace(/[?.!,]/g, '');
+  const given = spoken.toLowerCase().replace(/[?.!,]/g, '');
+
+  // Simple similarity scoring
+  const targetWords = target.split(/\s+/);
+  const givenWords = given.split(/\s+/);
+
+  let matchCount = 0;
+  givenWords.forEach(gw => {
+    targetWords.forEach(tw => {
+      if (gw === tw) matchCount++;
+    });
+  });
+
+  const accuracy = targetWords.length > 0 ? Math.round(matchCount / targetWords.length * 100) : 0;
+  const score = Math.min(100, Math.max(0, accuracy));
+
+  document.getElementById('speakScore').textContent = score + '分';
+
+  const resultEl = document.getElementById('speakResult');
+  resultEl.style.display = 'block';
+
+  if (score >= 80) {
+    resultEl.className = 'speak-result success';
+    resultEl.textContent = `🎉 太棒了！发音准确度 ${score}%，读得很标准！`;
+    showConfetti();
+    updateSpeakingStats(score);
+  } else if (score >= 50) {
+    resultEl.className = 'speak-result success';
+    resultEl.textContent = `👍 不错！准确度 ${score}%，继续加油！`;
+    updateSpeakingStats(score);
+  } else {
+    resultEl.className = 'speak-result error';
+    resultEl.textContent = `📖 准确度 ${score}%，再听一遍示范，试试看！`;
+  }
+}
+
+function updateSpeakingStats(score) {
+  const stats = loadStats();
+  stats.totalSpeaking = (stats.totalSpeaking || 0) + 1;
+  saveStats(stats);
+}
+
+function speakSentence(text) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.85;
+  speechSynthesis.speak(utterance);
+}
+
+function speakWord(word) {
+  speakSentence(word);
+}
+
+// ==================== SENTENCE BUILDER ====================
+function initSentenceBuilder() {
+  state.buildingIndex = 0;
+  state.buildingAnswer = [];
+  state.buildingUsed = [];
+  showBuildingSentence();
+}
+
+function showBuildingSentence() {
+  const s = BUILDING_SENTENCES[state.buildingIndex];
+  document.getElementById('sbChinese').textContent = s.chinese;
+  document.getElementById('sbResult').style.display = 'none';
+  state.buildingAnswer = [];
+  state.buildingUsed = [];
+  renderWordBank();
+  renderAnswerArea();
+}
+
+function renderWordBank() {
+  const s = BUILDING_SENTENCES[state.buildingIndex];
+  const bank = document.getElementById('wordBank');
+  bank.innerHTML = s.words.map((w, i) => `
+    <span class="word-chip ${state.buildingUsed.includes(i) ? 'used' : ''}"
+          onclick="addWord(${i}, '${w.replace(/'/g, "\\'")}')">${w}</span>
+  `).join('');
+}
+
+function renderAnswerArea() {
+  const area = document.getElementById('answerArea');
+  area.innerHTML = state.buildingAnswer.map((item, i) => `
+    <span class="word-chip" onclick="removeWord(${i})">${item.word}</span>
+  `).join('');
+}
+
+function addWord(index, word) {
+  if (state.buildingUsed.includes(index)) return;
+  state.buildingUsed.push(index);
+  state.buildingAnswer.push({ index, word });
+  renderWordBank();
+  renderAnswerArea();
+}
+
+function removeWord(answerIndex) {
+  const item = state.buildingAnswer[answerIndex];
+  state.buildingUsed = state.buildingUsed.filter(i => i !== item.index);
+  state.buildingAnswer.splice(answerIndex, 1);
+  renderWordBank();
+  renderAnswerArea();
+}
+
+function clearAnswer() {
+  state.buildingAnswer = [];
+  state.buildingUsed = [];
+  renderWordBank();
+  renderAnswerArea();
+  document.getElementById('sbResult').style.display = 'none';
+}
+
+function checkSentence() {
+  if (state.buildingAnswer.length === 0) return;
+
+  const s = BUILDING_SENTENCES[state.buildingIndex];
+  const userAnswer = state.buildingAnswer.map(a => a.word).join(' ');
+  const correct = s.answer;
+
+  const resultEl = document.getElementById('sbResult');
+  resultEl.style.display = 'block';
+
+  if (userAnswer === correct) {
+    resultEl.className = 'speak-result success';
+    resultEl.textContent = '🎉 完全正确！太棒了！';
+    showConfetti();
+    const stats = loadStats();
+    stats.totalSbCorrect = (stats.totalSbCorrect || 0) + 1;
+    saveStats(stats);
+  } else {
+    resultEl.className = 'speak-result error';
+    resultEl.textContent = `❌ 不准确，正确答案是：${correct}`;
+  }
+}
+
+function nextSentenceBuilder() {
+  state.buildingIndex = (state.buildingIndex + 1) % BUILDING_SENTENCES.length;
+  showBuildingSentence();
+}
+
+function sbPrev() {
+  state.buildingIndex = (state.buildingIndex - 1 + BUILDING_SENTENCES.length) % BUILDING_SENTENCES.length;
+  showBuildingSentence();
+}
+
+function showSbHint() {
+  const s = BUILDING_SENTENCES[state.buildingIndex];
+  const firstWords = s.answer.split(' ').slice(0, 2).join(' ');
+  const resultEl = document.getElementById('sbResult');
+  resultEl.style.display = 'block';
+  resultEl.className = 'speak-result';
+  resultEl.style.background = '#fef3c7';
+  resultEl.style.color = '#92400e';
+  resultEl.textContent = `💡 提示：句子以 "${firstWords}..." 开头`;
+}
+
+// ==================== READING ====================
+function initReading() {
+  state.readingIndex = 0;
+  state.showChinese = false;
+  showReadingArticle();
+}
+
+function showReadingArticle() {
+  const article = READING_ARTICLES[state.readingIndex];
+  document.getElementById('readingEn').innerHTML = highlightWords(article.en, article.words);
+  document.getElementById('readingCn').textContent = article.cn;
+  document.getElementById('readingCounter').textContent = `第 ${state.readingIndex + 1} / ${READING_ARTICLES.length} 篇`;
+  document.getElementById('readingPrevBtn').disabled = state.readingIndex === 0;
+
+  if (state.showChinese) {
+    document.getElementById('readingText').classList.add('show-cn');
+    document.getElementById('showCnBtn').textContent = '🇬🇧 隐藏中文翻译';
+  } else {
+    document.getElementById('readingText').classList.remove('show-cn');
+    document.getElementById('showCnBtn').textContent = '🇨🇳 显示中文翻译';
+  }
+}
+
+function highlightWords(text, words) {
+  if (!settings.autoHighlight) return text;
+
+  let result = text;
+  Object.keys(words).forEach(key => {
+    const regex = new RegExp(`\\b${key}\\b`, 'gi');
+    result = result.replace(regex, match => `<span class="word-highlight" onclick="showVocab(event, '${key}', '${words[key]}')">${match}</span>`);
+  });
+  return result;
+}
+
+function showVocab(event, word, meaning) {
+  event.stopPropagation();
+  const popup = document.getElementById('vocabPopup');
+  popup.style.left = event.clientX + 'px';
+  popup.style.top = (event.clientY - 60) + 'px';
+  document.getElementById('vocabWord').textContent = word;
+  document.getElementById('vocabMeaning').textContent = meaning;
+  popup.classList.add('show');
+
+  setTimeout(() => {
+    document.addEventListener('click', hideVocab, { once: true });
+  }, 10);
+}
+
+function hideVocab() {
+  document.getElementById('vocabPopup').classList.remove('show');
+}
+
+function toggleReadingCn() {
+  state.showChinese = !state.showChinese;
+  showReadingArticle();
+}
+
+function nextReading() {
+  if (state.readingIndex < READING_ARTICLES.length - 1) {
+    state.readingIndex++;
+    state.showChinese = false;
+    showReadingArticle();
+  }
+}
+
+function prevReading() {
+  if (state.readingIndex > 0) {
+    state.readingIndex--;
+    state.showChinese = false;
+    showReadingArticle();
+  }
+}
+
+// ==================== DAILY PLAN ====================
+function initDaily() {
+  const plan = loadDailyPlan();
+  renderDailyPlan(plan);
+}
+
+function renderDailyPlan(plan) {
+  const done = plan.filter(t => t.done).length;
+  const total = plan.length;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+
+  document.getElementById('dailyPercent').textContent = pct + '%';
+  document.getElementById('dailyProgressBar').style.width = pct + '%';
+
+  const container = document.getElementById('dailyPlan');
+  container.innerHTML = plan.map((task, i) => `
+    <div class="plan-task ${task.done ? 'done' : ''}" onclick="toggleTask(${i})">
+      <div class="task-check">${task.done ? '✓' : ''}</div>
+      <div class="task-info">
+        <div class="task-name">${task.name}</div>
+        <div class="task-desc">${task.desc}</div>
+      </div>
+      <span class="task-duration">${task.duration}</span>
+    </div>
+  `).join('');
+}
+
+function toggleTask(index) {
+  const plan = loadDailyPlan();
+  plan[index].done = !plan[index].done;
+  saveDailyPlan(plan);
+  renderDailyPlan(plan);
+
+  // Update home stats
+  const done = plan.filter(t => t.done).length;
+  const total = plan.length;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('stat-daily').textContent = pct + '%';
+
+  if (plan[index].done && done === total) {
+    showConfetti();
+  }
+}
+
+function resetDailyPlan() {
+  if (confirm('确定要重置今日计划吗？')) {
+    saveDailyPlan(createNewDailyPlan());
+    initDaily();
+  }
+}
+
+// ==================== SETTINGS ====================
+function initSettings() {
+  document.getElementById('settingCardCount').value = settings.cardCount;
+  document.getElementById('settingTypingCount').value = settings.typingCount;
+
+  const hlToggle = document.getElementById('settingAutoHighlight');
+  if (settings.autoHighlight) hlToggle.classList.add('on');
+  else hlToggle.classList.remove('on');
+
+  // Stats
+  const stats = loadStats();
+  document.getElementById('statTotalDays').textContent = (stats.totalDays || 0) + ' 天';
+  document.getElementById('statTotalWords').textContent = (stats.totalWords || 0) + ' 个';
+  document.getElementById('statSpeakCount').textContent = (stats.totalSpeaking || 0) + ' 次';
+  document.getElementById('statSbCount').textContent = (stats.totalSbCorrect || 0) + ' 次';
+}
+
+function toggleSetting(key, el) {
+  settings[key] = !settings[key];
+  el.classList.toggle('on');
+  localStorage.setItem('eng_settings', JSON.stringify(settings));
+}
+
+function resetAllData() {
+  if (confirm('确定要清除所有学习数据吗？此操作不可恢复！')) {
+    localStorage.removeItem('eng_stats');
+    localStorage.removeItem('eng_daily');
+    localStorage.removeItem('eng_settings');
+    alert('数据已清除，页面将刷新。');
+    location.reload();
+  }
+}
+
+// ==================== STATS HELPERS ====================
+function addWordToStats(word, known) {
+  const stats = loadStats();
+  stats.totalWords = (stats.totalWords || 0) + 1;
+  stats.lastDate = new Date().toDateString();
+
+  // Track weekly
+  const dayOfWeek = new Date().getDay();
+  const idx = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+  stats.weekly = stats.weekly || [0,0,0,0,0,0,0];
+  stats.weekly[idx] = (stats.weekly[idx] || 0) + 1;
+
+  // Track known words
+  stats.knownWords = stats.knownWords || {};
+  if (known) {
+    stats.knownWords[word] = (stats.knownWords[word] || 0) + 1;
+  } else {
+    stats.knownWords[word] = (stats.knownWords[word] || 0) + 1;
+  }
+
+  saveStats(stats);
+}
+
+function updateWeeklyStat(amount) {
+  const stats = loadStats();
+  const dayOfWeek = new Date().getDay();
+  const idx = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+  stats.weekly = stats.weekly || [0,0,0,0,0,0,0];
+  stats.weekly[idx] = (stats.weekly[idx] || 0) + (amount || 1);
+  saveStats(stats);
+}
+
+// ==================== UTILITIES ====================
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function showConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#6366f1', '#22c55e', '#f59e0b', '#ef4444', '#ec4899', '#06b6d4'];
+  for (let i = 0; i < 30; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    confetti.style.width = (Math.random() * 8 + 6) + 'px';
+    confetti.style.height = (Math.random() * 8 + 6) + 'px';
+    container.appendChild(confetti);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 3500);
+}
+
+// ==================== KEYBOARD EVENTS ====================
+document.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+
+  // Typing input
+  const typingInput = document.getElementById('typingInput');
+  typingInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      checkTyping();
+    }
+  });
+
+  // Initialize stats
+  const stats = loadStats();
+  if (!stats.totalDays) {
+    stats.totalDays = 0;
+    stats.weekly = [0,0,0,0,0,0,0];
+  }
+  const today = new Date().toDateString();
+  if (stats.lastDate !== today) {
+    stats.totalDays = (stats.totalDays || 0) + 1;
+    stats.lastDate = today;
+  }
+  saveStats(stats);
+
+  initHome();
+});
+
+// ==================== SERVICE WORKER FOR OFFLINE (optional) ====================
+if ('serviceWorker' in navigator) {
+  // Can add SW for offline use if needed
+}
+</script>
+</body>
+</html>
