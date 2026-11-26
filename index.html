@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="日常英语口语学习助手：跟读、闪卡、造句与每日计划">
 <title>英语口语学习助手</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 :root {
   --primary: #6366f1;
@@ -102,6 +104,7 @@ body {
 .main {
   margin-left: 240px;
   padding: 32px;
+  padding-bottom: 84px;
   min-height: 100vh;
 }
 
@@ -175,6 +178,7 @@ body {
 /* ===== BUTTONS ===== */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
+  max-width: 100%;
   padding: 10px 20px;
   border-radius: var(--radius-sm);
   border: none;
@@ -832,12 +836,13 @@ body {
 @media (max-width: 768px) {
   .sidebar { transform: translateX(-100%); }
   .sidebar.open { transform: translateX(0); }
-  .main { margin-left: 0; padding: 16px; padding-top: 72px; }
+  .main { margin-left: 0; padding: 16px; padding-top: 72px; padding-bottom: 76px; }
   .mobile-header { display: flex; }
   .card-grid { grid-template-columns: 1fr; }
   .flashcard-front .word { font-size: 32px; }
   .typing-word-display .word { font-size: 36px; }
   .speak-sentence .sentence { font-size: 22px; }
+  .back-portal-capsule { right: 12px; bottom: 12px; padding: 7px 13px; font-size: 12px; }
 }
 
 /* ===== SCROLLBAR ===== */
@@ -953,6 +958,37 @@ body {
   letter-spacing: 0.5px;
   margin-bottom: 12px;
   padding-left: 4px;
+}
+
+/* ===== BACK TO PORTAL CAPSULE ===== */
+.back-portal-capsule {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.14);
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.back-portal-capsule:hover {
+  background: rgba(79, 70, 229, 0.94);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.28);
 }
 </style>
 </head>
@@ -1108,13 +1144,14 @@ body {
           </div>
         </div>
       </div>
+      <div class="flashcard" id="flashcardComplete" style="display:none;cursor:default"></div>
 
       <div class="flashcard-controls">
         <button class="btn btn-danger btn-lg" onclick="markWord(false)">❌ 不认识</button>
         <button class="btn btn-success btn-lg" onclick="markWord(true)">✅ 认识</button>
       </div>
 
-      <button class="btn btn-outline" onclick="speakWord(currentCard.word)" style="margin-top:8px">
+      <button class="btn btn-outline" id="fcSpeakBtn" onclick="speakWord((state.flashcardCards[state.flashcardIndex] || {}).word)" style="margin-top:8px">
         🔊 听发音
       </button>
     </div>
@@ -1192,7 +1229,7 @@ body {
       </div>
 
       <div style="margin-top:16px">
-        <button class="btn btn-outline btn-sm" onclick="speakSentence(currentSentence.text)">
+        <button class="btn btn-outline btn-sm" id="speakDemoBtn" onclick="speakSentence((SENTENCES[state.speakingIndex] || {}).text)">
           🔊 听示范发音
         </button>
       </div>
@@ -1218,7 +1255,7 @@ body {
       <div class="section-title" style="margin-top:16px">单词库</div>
       <div class="word-bank" id="wordBank"></div>
 
-      <div style="display:flex;gap:12px;justify-content:center;margin-top:20px">
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap">
         <button class="btn btn-outline" onclick="clearAnswer()">🗑️ 清空</button>
         <button class="btn btn-primary" onclick="checkSentence()">✅ 检查答案</button>
         <button class="btn btn-outline" onclick="nextSentenceBuilder()">➡️ 下一题</button>
@@ -1353,6 +1390,8 @@ body {
 
 <!-- Confetti Container -->
 <div class="confetti-container" id="confettiContainer"></div>
+
+<a class="back-portal-capsule" href="https://aweiblog.asia/" target="_blank" rel="noopener noreferrer">← 返回阿伟主站</a>
 
 <script>
 // ==================== DATA ====================
@@ -1493,18 +1532,18 @@ const READING_ARTICLES = [
   {
     title: "The Four Seasons",
     en: "There are four seasons in a year: spring, summer, autumn and winter. Spring is warm and colorful. Flowers bloom everywhere. Summer is hot and sunny. We can go swimming and eat ice cream. Autumn is cool and windy. The leaves turn yellow and red. Winter is cold and snowy. Children love to make snowmen. Each season has its own beauty.",
-    cn: "一年有四个季节：春、夏、秋、冬。春天温暖而多彩，花儿 Everywhere 绽放。夏天炎热晴朗，我们可以去游泳吃冰淇淋。秋天凉爽多风，树叶变黄变红。冬天寒冷多雪，孩子们喜欢堆雪人。每个季节都有自己的美。",
+    cn: "一年有四个季节：春、夏、秋、冬。春天温暖而多彩，花儿处处绽放。夏天炎热晴朗，我们可以去游泳吃冰淇淋。秋天凉爽多风，树叶变黄变红。冬天寒冷多雪，孩子们喜欢堆雪人。每个季节都有自己的美。",
     words: { seasons: "季节", spring: "春天", summer: "夏天", autumn: "秋天", winter: "冬天", warm: "温暖的", colorful: "多彩的", flowers: "花朵", bloom: "开花", hot: "热的", sunny: "晴朗的", swimming: "游泳", cool: "凉爽的", windy: "有风的", leaves: "树叶", cold: "冷的", snowy: "多雪的", children: "孩子们", snowmen: "雪人", each: "每个", beauty: "美丽" }
   },
   {
     title: "My Best Friend",
     en: "My best friend is named Lily. She is kind, smart, and funny. We have known each other for ten years. We study together and play after school. She always helps me when I have problems. Last week, she taught me how to ride a bicycle. I was very grateful. A true friend is someone who stands by you no matter what.",
     cn: "我最好的朋友叫莉莉。她善良、聪明又有趣。我们认识十年了。我们一起学习，放学后一起玩耍。每当我有问题时，她总是帮助我。上周，她教我骑自行车。我非常感激。真正的朋友是无论发生什么都会陪伴你的人。",
-    words: { best: "最好的", friend: "朋友", named: "名叫", kind: "善良的", smart: "聪明的", funny: "有趣的", known: "认识（know的过去分词）", study: "学习", together: "一起", always: "总是", helps: "帮助", problems: "问题", taught: "教（teach的过去式）", bicycle: "自行车", grateful: "感激的", true: "真正的", stands: "支持/站立", by: "在旁边", no: "不", matter: " matters", whatever: "无论什么" }
+    words: { best: "最好的", friend: "朋友", named: "名叫", kind: "善良的", smart: "聪明的", funny: "有趣的", known: "认识（know的过去分词）", study: "学习", together: "一起", always: "总是", helps: "帮助", problems: "问题", taught: "教（teach的过去式）", bicycle: "自行车", grateful: "感激的", true: "真正的", stands: "支持/站立", by: "在旁边", no: "不", matter: "要紧；关系", whatever: "无论什么" }
   },
   {
     title: "Healthy Habits",
-    en: "Healthy habits are important for everyone. First, we should eat more fruits and vegetables. Fast food is tasty but not very healthy. Second, exercise is essential. You should do sports at least three times a week. Third, get enough sleep every night.八小时睡眠是最理想的。Finally, stay positive and never give up.",
+    en: "Healthy habits are important for everyone. First, we should eat more fruits and vegetables. Fast food is tasty but not very healthy. Second, exercise is essential. You should do sports at least three times a week. Third, get enough sleep every night. Eight hours of sleep is ideal. Finally, stay positive and never give up.",
     cn: "健康习惯对每个人都很重要。首先，我们应该多吃水果和蔬菜。快餐好吃但不太健康。其次，锻炼是必不可少的。你应该每周至少运动三次。第三，每晚保证足够的睡眠。八小时睡眠是最理想的。最后，保持积极的心态，永不放弃。",
     words: { healthy: "健康的", habits: "习惯", important: "重要的", eat: "吃", fruits: "水果", vegetables: "蔬菜", fast: "快的", tasty: "美味的", exercise: "锻炼", essential: "必要的", sports: "运动", least: "最少的", times: "次数", sleep: "睡眠", enough: "足够的", ideal: "理想的", finally: "最后", positive: "积极的", never: "从不", give: "给", up: "向上/放弃" }
   },
@@ -1575,7 +1614,9 @@ function loadStats() {
 }
 
 function saveStats(stats) {
-  localStorage.setItem('eng_stats', JSON.stringify(stats));
+  try {
+    localStorage.setItem('eng_stats', JSON.stringify(stats));
+  } catch {}
 }
 
 function loadSettings() {
@@ -1587,19 +1628,23 @@ function loadSettings() {
 
 function saveSetting(key, value) {
   settings[key] = value;
-  localStorage.setItem('eng_settings', JSON.stringify(settings));
+  try {
+    localStorage.setItem('eng_settings', JSON.stringify(settings));
+  } catch {}
 }
 
 function loadDailyPlan() {
   try {
     const today = new Date().toDateString();
     const data = JSON.parse(localStorage.getItem('eng_daily') || '{}');
-    if (data.date !== today) {
-      return createNewDailyPlan();
+    if (!data || data.date !== today || !Array.isArray(data.tasks)) {
+      const fresh = createNewDailyPlan();
+      saveDailyPlan(fresh);
+      return fresh.tasks;
     }
-    return data.tasks || [];
+    return data.tasks;
   } catch {
-    return createNewDailyPlan();
+    return createNewDailyPlan().tasks;
   }
 }
 
@@ -1617,7 +1662,12 @@ function createNewDailyPlan() {
 }
 
 function saveDailyPlan(plan) {
-  localStorage.setItem('eng_daily', JSON.stringify(plan));
+  try {
+    const payload = Array.isArray(plan)
+      ? { date: new Date().toDateString(), tasks: plan }
+      : plan;
+    localStorage.setItem('eng_daily', JSON.stringify(payload));
+  } catch {}
 }
 
 // ==================== NAVIGATION ====================
@@ -1725,18 +1775,32 @@ function startFlashcards() {
 }
 
 function showFlashcard() {
+  const fcEl = document.getElementById('flashcard');
+  const completeEl = document.getElementById('flashcardComplete');
+  const speakBtn = document.getElementById('fcSpeakBtn');
+
   if (state.flashcardIndex >= state.flashcardCards.length) {
+    if (speakBtn) speakBtn.disabled = true;
     showFlashcardComplete();
     return;
   }
+
+  if (completeEl) completeEl.style.display = 'none';
+  fcEl.style.display = '';
   const card = state.flashcardCards[state.flashcardIndex];
+  if (!card) {
+    if (speakBtn) speakBtn.disabled = true;
+    return;
+  }
+  if (speakBtn) speakBtn.disabled = false;
+
   document.getElementById('fcWord').textContent = card.word;
   document.getElementById('fcPhonetic').textContent = card.phonetic;
   document.getElementById('fcMeaning').textContent = card.meaning;
   document.getElementById('fcExample').innerHTML = card.example;
   document.getElementById('flashcardProgress').textContent =
     `第 ${state.flashcardIndex + 1} / ${state.flashcardCards.length} 个`;
-  document.getElementById('flashcard').classList.remove('flipped');
+  fcEl.classList.remove('flipped');
 }
 
 function flipCard() {
@@ -1772,12 +1836,18 @@ function markWord(known) {
 
 function showFlashcardComplete() {
   const total = state.flashcardCards.length;
-  const pct = Math.round(state.flashcardKnown / total * 100);
+  const pct = total > 0 ? Math.round(state.flashcardKnown / total * 100) : 0;
   const msg = pct >= 80 ? '太棒了！掌握得很好！🎉' :
               pct >= 50 ? '还不错，继续加油！💪' : '需要多复习，别灰心！📚';
 
-  document.getElementById('flashcard').innerHTML = `
-    <div class="flashcard-front" style="min-height:280px">
+  const speakBtn = document.getElementById('fcSpeakBtn');
+  if (speakBtn) speakBtn.disabled = true;
+
+  document.getElementById('flashcard').style.display = 'none';
+  const completeEl = document.getElementById('flashcardComplete');
+  completeEl.style.display = 'block';
+  completeEl.innerHTML = `
+    <div class="flashcard-front" style="position:relative;inset:auto;min-height:280px">
       <div style="font-size:64px;margin-bottom:16px">🎯</div>
       <div style="font-size:28px;font-weight:700;margin-bottom:8px">${total} 个词完成！</div>
       <div style="font-size:18px;opacity:0.8">认识 ${state.flashcardKnown} 个 · 不认识 ${state.flashcardUnknown} 个</div>
@@ -1876,6 +1946,12 @@ function initSpeaking() {
 
 function showSpeakingSentence() {
   const s = SENTENCES[state.speakingIndex];
+  const demoBtn = document.getElementById('speakDemoBtn');
+  if (!s) {
+    if (demoBtn) demoBtn.disabled = true;
+    return;
+  }
+  if (demoBtn) demoBtn.disabled = false;
   document.getElementById('speakText').textContent = s.text;
   document.getElementById('speakTranslation').textContent = s.translation;
   document.getElementById('speakScore').textContent = '';
@@ -1919,7 +1995,6 @@ function startListening() {
   };
 
   recognition.onerror = (event) => {
-    console.log('Speech error:', event.error);
     stopListening();
     const resultEl = document.getElementById('speakResult');
     resultEl.style.display = 'block';
@@ -1995,6 +2070,7 @@ function updateSpeakingStats(score) {
 }
 
 function speakSentence(text) {
+  if (!text || !('speechSynthesis' in window)) return;
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'en-US';
   utterance.rate = 0.85;
@@ -2002,6 +2078,7 @@ function speakSentence(text) {
 }
 
 function speakWord(word) {
+  if (!word) return;
   speakSentence(word);
 }
 
@@ -2144,11 +2221,18 @@ function highlightWords(text, words) {
 function showVocab(event, word, meaning) {
   event.stopPropagation();
   const popup = document.getElementById('vocabPopup');
-  popup.style.left = event.clientX + 'px';
-  popup.style.top = (event.clientY - 60) + 'px';
   document.getElementById('vocabWord').textContent = word;
   document.getElementById('vocabMeaning').textContent = meaning;
   popup.classList.add('show');
+
+  const pad = 10;
+  const popupW = popup.offsetWidth || 280;
+  const popupH = popup.offsetHeight || 72;
+  const maxLeft = Math.max(pad, window.innerWidth - Math.max(popupW + pad, 290));
+  const left = Math.max(pad, Math.min(event.clientX, maxLeft));
+  const top = Math.max(pad, Math.min(event.clientY - 60, window.innerHeight - popupH - pad));
+  popup.style.left = left + 'px';
+  popup.style.top = top + 'px';
 
   setTimeout(() => {
     document.addEventListener('click', hideVocab, { once: true });
@@ -2251,7 +2335,9 @@ function initSettings() {
 function toggleSetting(key, el) {
   settings[key] = !settings[key];
   el.classList.toggle('on');
-  localStorage.setItem('eng_settings', JSON.stringify(settings));
+  try {
+    localStorage.setItem('eng_settings', JSON.stringify(settings));
+  } catch {}
 }
 
 function resetAllData() {
@@ -2276,12 +2362,13 @@ function addWordToStats(word, known) {
   stats.weekly = stats.weekly || [0,0,0,0,0,0,0];
   stats.weekly[idx] = (stats.weekly[idx] || 0) + 1;
 
-  // Track known words
+  // Track known and unknown words
   stats.knownWords = stats.knownWords || {};
+  stats.unknownWords = stats.unknownWords || {};
   if (known) {
     stats.knownWords[word] = (stats.knownWords[word] || 0) + 1;
   } else {
-    stats.knownWords[word] = (stats.knownWords[word] || 0) + 1;
+    stats.unknownWords[word] = (stats.unknownWords[word] || 0) + 1;
   }
 
   saveStats(stats);
@@ -2350,10 +2437,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHome();
 });
 
-// ==================== SERVICE WORKER FOR OFFLINE (optional) ====================
-if ('serviceWorker' in navigator) {
-  // Can add SW for offline use if needed
-}
 </script>
 </body>
 </html>
