@@ -319,6 +319,7 @@ body {
 .flashcard-controls {
   display: flex;
   gap: 16px;
+  margin-bottom: 56px;
 }
 
 .flashcard-progress {
@@ -2026,6 +2027,7 @@ function stopListening() {
 }
 
 function evaluatePronunciation(spoken) {
+  if (!SENTENCES[state.speakingIndex]) return;
   const target = SENTENCES[state.speakingIndex].text.toLowerCase().replace(/[?.!,]/g, '');
   const given = spoken.toLowerCase().replace(/[?.!,]/g, '');
 
